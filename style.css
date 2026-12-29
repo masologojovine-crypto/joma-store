@@ -1,0 +1,390 @@
+
+/* 1. GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #222;
+}
+
+/* 2. NAVIGATION */
+.navbar {
+    background: #102a43;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #20c997;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #20c997;
+}
+
+.cart {
+    background: #20c997;
+    color: #102a43;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* 3. HERO SECTION */
+.hero {
+    min-height: 380px;
+    background: linear-gradient(
+        120deg, #102a43, #176b68
+    );
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.shop-button {
+    display: inline-block;
+    background: #20c997;
+    color: #102a43;
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 4. SEARCH */
+.search-section {
+    display: flex;
+    justify-content: center;
+    padding: 35px 5%;
+    gap: 10px;
+}
+
+.search-section input {
+    width: 70%;
+    max-width: 500px;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-section button {
+    background: #102a43;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 5. PRODUCTS */
+.products-section {
+    padding: 40px 6%;
+    text-align: center;
+}
+
+.products-section h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #102a43;
+}
+
+.products-section > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    padding: 12px 15px 5px;
+    color: #102a43;
+}
+
+.product-card p {
+    padding: 5px 15px;
+    color: #20a67a;
+    font-weight: bold;
+}
+
+.product-card button {
+    margin: 12px 15px 18px;
+    width: calc(100% - 30px);
+    padding: 12px;
+    background: #102a43;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product-card button:hover {
+    background: #20a67a;
+}
+
+/* 6. ABOUT AND CONTACT */
+.about, .contact {
+    text-align: center;
+    padding: 45px 8%;
+    background: white;
+    margin-top: 20px;
+}
+
+.about h2, .contact h2 {
+    color: #102a43;
+    margin-bottom: 15px;
+}
+
+.about p, .contact p {
+    line-height: 1.8;
+}
+
+/* 7. FOOTER */
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+/* 8. MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 35px 6%;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+
+    .search-section button {
+        width: 100%;
+    }
+
+    .product-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 140px;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   JOMA STORE CHECKOUT DESIGN FIX
+   ================================= */
+
+.shopping-cart {
+    background: #ffffff;
+    padding: 35px 6%;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.shopping-cart h2 {
+    color: #102a43;
+    font-size: 25px;
+    margin: 25px 0 18px;
+}
+
+/* CART ITEMS */
+
+#cart-items {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    gap: 12px;
+}
+
+/* TOTAL PRICE */
+
+#cart-total {
+    color: #16865d;
+    margin: 20px 0 30px;
+    font-size: 22px;
+}
+
+/* CHECKOUT FORM */
+
+#checkout-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px;
+    width: 100%;
+    max-width: 550px;
+    margin-top: 20px;
+}
+
+#checkout-form input,
+#checkout-form textarea {
+    display: block;
+    width: 100% !important;
+    min-height: 50px;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#checkout-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+    outline: 2px solid #20c997;
+    border-color: #20c997;
+}
+
+#checkout-form button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: #102a43;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#checkout-form button:hover {
+    background: #20a67a;
+}
+
+/* ORDER MESSAGE */
+
+#order-message {
+    margin-top: 20px;
+    padding: 12px;
+    color: #16865d;
+    font-weight: bold;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .shopping-cart {
+        padding: 25px 16px;
+    }
+
+    .shopping-cart h2 {
+        font-size: 22px;
+    }
+
+    #checkout-form {
+        max-width: 100%;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./admin.css">
+<title>JOMA STORE | Orders</title>
+</head>
+<body>
+<h1>Orders</h1>
+<button id="refresh">Refresh orders</button>
+<button id="logout">Log out</button>
+<div class="stats">
+<p>Orders <b id="count">0</b></p>
+<p>Pending <b id="pending">0</b></p>
+<p>Total value <b id="revenue">TSh 0</b></p>
+</div>
+<p id="message"></p>
+<div id="orders"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
