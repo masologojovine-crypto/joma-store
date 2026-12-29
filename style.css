@@ -777,3 +777,134 @@ nav a:hover::after {
         animation: none;
     }
 }
+
+/* =====================================
+   JOMA STORE FESTIVE PRODUCT CARDS
+===================================== */
+
+.product-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    background: #fff;
+}
+
+/* Golden hover effect */
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+
+    box-shadow:
+        0 0 8px rgba(255, 215, 0, 0.5),
+        0 0 20px rgba(255, 215, 0, 0.25),
+        0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Product image */
+.product-card img {
+    width: 100%;
+    display: block;
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+}
+
+/* Image animation */
+.product-card:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.1);
+}
+
+/* Golden festive shimmer */
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 215, 0, 0.15),
+        transparent
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Shimmer on hover */
+.product-card:hover::before {
+    animation: productGoldenShimmer 1.2s ease;
+}
+
+@keyframes productGoldenShimmer {
+    from {
+        left: -120%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+/* Product names */
+.product-card h3 {
+    transition: color 0.3s ease;
+}
+
+.product-card:hover h3 {
+    color: #b8860b;
+}
+
+/* Festive add-to-cart button */
+.product-card .add-button {
+    border: 1px solid #d4af37;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.product-card .add-button:hover {
+    background: linear-gradient(
+        135deg,
+        #b8860b,
+        #ffd700
+    );
+
+    color: #14251a;
+
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    transform: scale(1.04);
+}
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+    .product-card:hover {
+        transform: none;
+    }
+
+    .product-card:hover img {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card img,
+    .product-card::before,
+    .product-card .add-button {
+        animation: none;
+        transition: none;
+    }
+}
+
