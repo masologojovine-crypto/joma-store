@@ -660,3 +660,120 @@ footer {
         transition: none;
     }
 }
+
+/* ==================================
+   JOMA STORE FESTIVE NAVIGATION
+================================== */
+
+/* Logo festive glow */
+.logo,
+header h1,
+header .logo {
+    position: relative;
+    color: #ffd700;
+    text-shadow:
+        0 0 5px #ffd700,
+        0 0 12px #ffae00;
+    animation: jomaLogoGlow 2s infinite alternate;
+}
+
+/* Header golden border */
+header {
+    position: relative;
+    border-bottom: 2px solid #d4af37;
+    box-shadow:
+        0 3px 12px rgba(255, 215, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Moving golden shimmer */
+header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 215, 0, 0.16),
+        transparent
+    );
+    animation: jomaShimmer 5s infinite;
+    pointer-events: none;
+}
+
+/* Navigation links */
+nav a {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffd700;
+    text-shadow: 0 0 10px gold;
+}
+
+/* Navigation festive underline */
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: gold;
+    transition: all 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Logo animation */
+@keyframes jomaLogoGlow {
+    from {
+        text-shadow: 0 0 5px gold;
+    }
+    to {
+        text-shadow:
+            0 0 10px gold,
+            0 0 20px orange;
+    }
+}
+
+/* Header shimmer */
+@keyframes jomaShimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 200%;
+    }
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    header {
+        border-bottom-width: 2px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .logo,
+    header h1,
+    header .logo,
+    header::after {
+        animation: none;
+    }
+}
