@@ -54,7 +54,7 @@ async function saveOrder(order) {
 // 1. PRODUCT DATABASE
 
 /** @type {Product[]} */
-const products = [
+let products = [
     {
         id: 1,
         name: "Smartphone",
@@ -402,3 +402,20 @@ displayProducts(products);
 updateCart();
 
 console.log("JOMA STORE initialized successfully!");
+
+// Load the products you manage from the admin dashboard
+async function loadProducts() {
+    const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, name, price, image")
+        .order("id");
+
+    if (error) {
+        console.error("Products not loaded:", error.message);
+        return; // keep the built-in list
+    }
+    products = data.map(p => ({ ...p, price: Number(p.price) }));
+    displayProducts(products);
+}
+
+loadProducts();
