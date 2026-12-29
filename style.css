@@ -387,4 +387,146 @@ footer {
         flex-wrap: wrap;
     }
 
+}/* CHRISTMAS AND NEW YEAR ANIMATION */
+
+.festive-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #071d16,
+        #14532d,
+        #8b0000
+    );
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    border-bottom: 3px solid gold;
+}
+
+.festive-content {
+    position: relative;
+    z-index: 2;
+    animation: festiveAppear 1.5s ease;
+}
+
+.christmas-tree {
+    font-size: 65px;
+    animation: treeGlow 2s infinite alternate;
+}
+
+.festive-banner h1 {
+    color: #ffd700;
+    font-size: 32px;
+    margin: 10px 0;
+    animation: textGlow 1.5s infinite alternate;
+}
+
+.newyear-title {
+    margin: 20px auto;
+    font-size: 25px;
+    font-weight: bold;
+    color: #fff4a3;
+    animation: newYearPulse 1.5s infinite alternate;
+}
+
+.store-message {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.festive-icons {
+    font-size: 28px;
+    margin-top: 15px;
+    animation: iconFloat 2s infinite alternate;
+}
+
+/* Falling snow */
+
+.snowflakes {
+    position: absolute;
+    top: -10px;
+    width: 100%;
+    color: white;
+    font-size: 25px;
+    letter-spacing: 20px;
+    animation: snowfall 8s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Animations */
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-50px);
+    }
+    to {
+        transform: translateY(350px);
+    }
+}
+
+@keyframes treeGlow {
+    from {
+        filter: drop-shadow(0 0 5px gold);
+    }
+    to {
+        filter: drop-shadow(0 0 20px gold);
+    }
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 5px gold;
+    }
+    to {
+        text-shadow: 0 0 20px gold;
+    }
+}
+
+@keyframes newYearPulse {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 5px gold;
+    }
+    to {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px orange;
+    }
+}
+
+@keyframes iconFloat {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes festiveAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .festive-banner {
+        padding: 25px 10px;
+    }
+
+    .festive-banner h1 {
+        font-size: 25px;
+    }
+
+    .newyear-title {
+        font-size: 19px;
+    }
 }
